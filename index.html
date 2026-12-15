@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Próxima actuación · Mejor con Copas</title>
-<meta name="claude:search" content="App de pantalla completa con las próximas actuaciones de un grupo de rock: una tarjeta grande por actuación que se desliza, con el día en grande, hora, nombre del evento, lugar, municipio e isla y botón para llegar, más enlaces a Spotify, Instagram, Facebook, TikTok y la web, una guía paso a paso para instalarla en Android y iPhone, y debajo los últimos reels y vídeos del grupo. Fondo negro, rojo y blanco, se instala en la pantalla de inicio del móvil.">
+<meta name="claude:search" content="App de pantalla completa con las próximas actuaciones de un grupo de rock, con un minijuego de disparos: una tarjeta grande por actuación que se desliza, con el día en grande, hora, nombre del evento, lugar, municipio e isla y botón para llegar, más enlaces a Spotify, Instagram, Facebook, TikTok y la web, una guía paso a paso para instalarla en Android y iPhone, y debajo los últimos reels y vídeos del grupo. Fondo negro, rojo y blanco, se instala en la pantalla de inicio del móvil.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -71,6 +71,7 @@ nav{display:flex;justify-content:center;flex:none}nav[hidden]{display:none}
 #instHow{background:none;border:1px solid var(--soft);color:#fff;border-radius:10px;min-height:40px;padding:0 10px;font:600 14px Inter,sans-serif;cursor:pointer}
 #howto{max-width:520px;margin:0 auto;padding:0 16px 8px;text-align:center}#howto[hidden]{display:none}
 #gOpen{background:none;border:0;color:#fff;font:600 15px Inter,sans-serif;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;min-height:44px;cursor:pointer}
+#play{margin:0 auto;padding:0 16px 12px;text-align:center}#play a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #333;border-radius:22px;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none}#play img{height:24px;width:auto}#play b{color:var(--acc);font-weight:600}
 #guide{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}#guide[hidden]{display:none}
 .gbox{position:relative;width:100%;max-width:520px;max-height:92dvh;overflow:auto;background:var(--card);border-top:6px solid var(--acc);border-radius:22px 22px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom))}
 .gbox h2{margin:0 40px 4px 0;font:30px/1.05 Anton,sans-serif;text-transform:uppercase}.gbox h2 span{color:var(--acc)}
@@ -99,6 +100,7 @@ footer{font-size:13px;line-height:1.2;color:var(--soft);text-align:center;flex:n
  <div id="inst" hidden><span id="instTxt"></span><button id="instBtn" type="button" hidden>Instalar</button><button id="instHow" type="button">Cómo</button><button id="instX" type="button" aria-label="Cerrar">×</button></div>
  <footer id="foot"></footer>
 </main>
+<p id="play"><a href="juego.html"><img src="guitarra.png" alt="">Juega a <b>Rock contra el Silencio</b></a></p>
 <p id="howto"><button id="gOpen" type="button">Cómo instalarla en tu móvil</button></p>
 <section id="news" hidden><h2>Lo <span>último</span></h2><div id="feed"></div><p class="more">Desliza para ver más</p></section>
 <div id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
@@ -300,6 +302,7 @@ window.goatcounter={no_onload:false};
   if(a.classList.contains('map'))ev('clic-como-llegar','Cómo llegar');
   else if(a.closest('.social'))ev('clic-'+(a.getAttribute('aria-label')||'red').toLowerCase().replace(/\s+/g,'-'),'Red: '+a.getAttribute('aria-label'));
   else if(a.id==='gOpen'||a.id==='instHow')ev('guia-abierta','Guía de instalación abierta');
+  else if(a.closest('#play'))ev('clic-juego','Abrir el juego');
   else if(a.id==='instBtn'||a.id==='gInstall')ev('clic-instalar','Botón Instalar');
  });
 }
