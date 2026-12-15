@@ -152,11 +152,11 @@ function rowsFromTable(t){
    const m=String(f||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(!m)continue;
    f=[+m[3],+m[2]-1,+m[1]];
   }
-  let h=20,mi=0,hv=parseCell(c[1]);
-  if(Array.isArray(hv)&&hv[3]!=null){h=hv[3];mi=hv[4]}
-  else if(hv!=null){const m=String((c[1]&&c[1].f)||hv).match(/(\d{1,2})[:.h](\d{2})/);if(m){h=+m[1];mi=+m[2]}}
+  let h=20,mi=0,nt=true,hv=parseCell(c[1]);
+  if(Array.isArray(hv)&&hv[3]!=null){h=hv[3];mi=hv[4];nt=false}
+  else if(hv!=null&&hv!==''){const m=String((c[1]&&c[1].f)||hv).match(/(\d{1,2})[:.h](\d{2})/);if(m){h=+m[1];mi=+m[2];nt=false}}
   const txt=i=>c[i]&&c[i].v!=null?String(c[i].v).trim():'';
-  out.push({y:f[0],mo:f[1],d:f[2],h,mi,lugar:txt(2),tix:txt(3),nota:txt(4),evento:txt(5),muni:txt(6),isla:txt(7)});
+  out.push({y:f[0],mo:f[1],d:f[2],h,mi,nt,lugar:txt(2),tix:txt(3),nota:txt(4),evento:txt(5),muni:txt(6),isla:txt(7)});
  }
  return out;
 }
@@ -169,7 +169,7 @@ const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-
 let shows=[],cur=0,last=[],lastCache=false;
 function label(s,i){
  const now=Date.now();
- if(s.t<=now)return '¡Ahora mismo!';
+ if(s.t<=now&&!s.nt)return '¡Ahora mismo!';
  const d=(Date.parse(dkey.format(s.t))-Date.parse(dkey.format(now)))/864e5;
  if(d===0)return 'Hoy';
  if(d===1)return 'Mañana';
@@ -179,7 +179,7 @@ function render(rows,fromCache){
  last=rows;lastCache=fromCache;
  const now=Date.now(), yNow=fYr.format(now);
  // una actuación sigue visible hasta 3 horas después de empezar
- shows=rows.map(r=>({...r,t:instant(r.y,r.mo,r.d,r.h,r.mi)})).filter(r=>r.t+3*3600e3>now).sort((a,b)=>a.t-b.t);
+ shows=rows.map(r=>({...r,t:r.nt?instant(r.y,r.mo,r.d,21,0):instant(r.y,r.mo,r.d,r.h,r.mi)})).filter(r=>r.t+3*3600e3>now).sort((a,b)=>a.t-b.t);
  const tr=$('track');
  if(!shows.length){
   tr.innerHTML='<section class="card empty"><p class="where">¡Pronto, nuevas fechas!</p><p>Ahora mismo no hay actuaciones anunciadas. Síguenos para enterarte la primera.</p></section>';
@@ -187,7 +187,7 @@ function render(rows,fromCache){
   tr.innerHTML=shows.map((s,i)=>{const y=fYr.format(s.t);return '<section class="card" aria-label="'+esc(s.lugar)+'">'+
    '<p class="kick">'+esc(label(s,i))+'</p>'+
    '<div class="date"><div class="day"><b>'+esc(fDay.format(s.t))+'</b><span>'+esc(fMon.format(s.t).replace('.',''))+(y!==yNow?' '+esc(y):'')+'</span></div>'+
-   '<div class="dinfo"><span class="wd">'+esc(fWd.format(s.t))+'</span><span class="hr"><b>'+pad(s.h)+':'+pad(s.mi)+' h</b></span></div></div>'+
+   '<div class="dinfo"><span class="wd">'+esc(fWd.format(s.t))+'</span><span class="hr">'+(s.nt?'Hora por confirmar':'<b>'+pad(s.h)+':'+pad(s.mi)+' h</b>')+'</span></div></div>'+
    (s.evento?'<p class="ev">'+esc(s.evento)+'</p>':'')+
    '<h1 class="where">'+esc(s.lugar||'Lugar por confirmar')+'</h1>'+
    ((s.muni||s.isla)?'<p class="area">'+PIN+esc([s.muni,s.isla].filter(Boolean).join(' · '))+'</p>':'')+
