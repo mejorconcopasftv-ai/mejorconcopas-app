@@ -288,5 +288,22 @@ setInterval(load,10*60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
 </script>
+<!-- Estadísticas (GoatCounter): sin cookies -->
+<script>
+window.goatcounter={no_onload:false};
+{
+ const ev=(path,title)=>{try{window.goatcounter.count&&window.goatcounter.count({path:path,title:title,event:true})}catch(e){}};
+ addEventListener('appinstalled',()=>ev('instalada','App instalada'));
+ addEventListener('load',()=>{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)setTimeout(()=>ev('abierta-como-app','Abierta desde el icono'),1500)});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a,button');if(!a)return;
+  if(a.classList.contains('map'))ev('clic-como-llegar','Cómo llegar');
+  else if(a.closest('.social'))ev('clic-'+(a.getAttribute('aria-label')||'red').toLowerCase().replace(/\s+/g,'-'),'Red: '+a.getAttribute('aria-label'));
+  else if(a.id==='gOpen'||a.id==='instHow')ev('guia-abierta','Guía de instalación abierta');
+  else if(a.id==='instBtn'||a.id==='gInstall')ev('clic-instalar','Botón Instalar');
+ });
+}
+</script>
+<script data-goatcounter="https://mejorconcopas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
