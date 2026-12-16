@@ -1,4 +1,4 @@
-const C='mcc-v5';
+const C='mcc-v6';
 const SHELL=['./','index.html','logo.png','manifest.json','icon-192.png','icon-512.png','juego.html','guitarra.png','img/sprites.png','img/p-david.png','img/p-dani.png','img/p-eduardo.png','img/p-rafa.png','img/p-chipiron.png','img/h-david.png','img/h-dani.png','img/h-eduardo.png','img/h-rafa.png','img/h-chipiron.png','img/u-vida.png','img/u-tec.png','img/u-amp.png','img/u-iman.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});

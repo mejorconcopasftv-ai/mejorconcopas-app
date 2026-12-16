@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Rock contra el Silencio · Mejor con Copas</title>
+<title>Jugando con Mejor Con Copas</title>
 <meta name="theme-color" content="#0d0d0d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -87,7 +87,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Juego Rock contra el Silencio"></canvas>
+<canvas id="c" aria-label="Juego Jugando con Mejor Con Copas"></canvas>
 <div class="top">
  <button class="ib" id="back" type="button" aria-label="Salir">←</button>
  <div class="hud"><div><small>Puntos</small><span id="sc">0</span></div><div><small id="h2l">Tema</small><span id="wv">1</span></div><div><small>Púas</small><span id="hi">0</span></div></div>
@@ -97,7 +97,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 
 <div class="ov" id="start">
  <div class="band"><img src="img/p-eduardo.png" alt="Eduardo"><img src="img/p-david.png" alt="David"><img src="img/p-chipiron.png" alt="El chipirón"><img src="img/p-dani.png" alt="Dani"><img src="img/p-rafa.png" alt="Rafa"></div>
- <h1>Rock contra <span>el Silencio</span></h1>
+ <h1>Jugando con <span>Mejor Con Copas</span></h1>
  <p>El silencio quiere acabar con la fiesta. Súbete a la gira con David, Dani, Eduardo, Rafa y el chipirón: <b>5 temas, 5 pruebas distintas</b>.</p>
  <p>Gana <b>púas</b> en cada intento, cómprate mejoras en el <b>backline</b> y vuelve a por el tema que se te resiste.</p>
  <button class="big" id="go" type="button">¡A la gira!</button>
@@ -532,8 +532,8 @@ $('oShop').onclick=()=>openShop();$('shopOpen').onclick=()=>openShop();$('shopCl
 $('lSp').addEventListener('click',()=>gc('juego-spotify','Juego: escuchar tema en Spotify'));
 $('resume').onclick=()=>togglePause();$('quit').onclick=()=>{paused=false;openMap()};
 $('back').onclick=()=>{if(running)togglePause();else if(!$('start').hidden)location.href='./';else if(!$('map').hidden)show('start');else openMap()};
-$('share').onclick=async()=>{const url=new URL('juego.html',location.href).href,text=`Llevo ${total()} puntos en Rock contra el Silencio, el juego de Mejor con Copas. ¿Me superas?`;
- try{if(navigator.share)await navigator.share({title:'Rock contra el Silencio',text,url});else{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='¡Enlace copiado!'}}catch(e){}gc('juego-compartir','Juego: compartir')};
+$('share').onclick=async()=>{const url=new URL('juego.html',location.href).href,text=`Llevo ${total()} puntos en Jugando con Mejor Con Copas. ¿Me superas?`;
+ try{if(navigator.share)await navigator.share({title:'Jugando con Mejor Con Copas',text,url});else{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='¡Enlace copiado!'}}catch(e){}gc('juego-compartir','Juego: compartir')};
 cv.addEventListener('pointerdown',e=>{audio();if(!S||!running||paused)return;I.down=true;I.taps.push({x:e.clientX,y:e.clientY});drag={x:e.clientX,y:e.clientY,px:S.px,py:S.py};cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!S||!drag||S.g===1||S.g>2)return;S.px=drag.px+(e.clientX-drag.x)*1.25;if(S.g===0)S.py=drag.py+(e.clientY-drag.y)*1.25});
 const end=()=>{drag=null;I.down=false};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
